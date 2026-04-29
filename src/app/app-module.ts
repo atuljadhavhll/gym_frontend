@@ -8,12 +8,16 @@ import { App } from './app';
 import { DashboardComponent } from './dashboard-component/dashboard-component';
 import { LoginComponent } from './login-component/login-component';
 import { OauthSuccessComponent } from './oauth-success-component/oauth-success-component';
+import { SidebarComponent } from './sidebar-component/sidebar-component';
+import { MemberComponent } from './member-component/member-component';
 
 @NgModule({
   declarations: [
     App,
     DashboardComponent,
-    OauthSuccessComponent
+    OauthSuccessComponent,
+    SidebarComponent,
+    MemberComponent
   ],
   imports: [
     BrowserModule,

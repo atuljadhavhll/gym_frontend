@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+// src/styles.scss
+
+:root {
+  /* Primary Theme Colors */
+  --primary-red: #ff4d4d;
+  --primary-dark: #1e1e1e;
+  --primary-bg: #f4f7f6;
+
+  /* Secondary & Support Colors */
+  --secondary-purple: #fc00ff;
+  --secondary-cyan: #00dbde;
+  --text-main: #333333;
+  --text-muted: #666666;
+  --border-light: #eef0f2;
+
+  /* Defined Gradients for Login/CTAs */
+  --gradient-purple: linear-gradient(45deg, var(--secondary-cyan) 0%, var(--secondary-purple) 100%);
+  --gradient-warm: linear-gradient(to right, #70e1f5, #ffd194);
+  
+  /* Status Colors */
+  --status-success: #28a745;
+  --status-warning: #ffc107;
+  --status-danger: #dc3545;
+}
