@@ -22,3 +22,46 @@
   --status-warning: #ffc107;
   --status-danger: #dc3545;
 }
+
+:root {
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 80px;
+  --bottom-nav-height: 64px;
+  --header-height: 64px;
+}
+
+/* Main content always respects header + nav sizes */
+.app-main {
+  padding-top: var(--header-height);
+  transition: padding-left 0.2s ease, padding-bottom 0.2s ease;
+  min-height: calc(100vh - var(--header-height));
+  box-sizing: border-box;
+}
+
+/* Desktop/laptop: show sidebar, hide bottom nav */
+@media (min-width: 1025px) {
+  .sidebar-container { display: flex; }
+  .hamburger-toggle { display: block; }
+  .bottom-nav { display: none; }
+
+  .app-main {
+    padding-left: var(--sidebar-width);
+  }
+  .sidebar-collapsed .app-main {
+    padding-left: var(--sidebar-collapsed-width);
+  }
+}
+
+/* Mobile/tablet: show bottom nav, hide sidebar + hamburger */
+@media (max-width: 1024px) {
+  .sidebar-container,
+  .hamburger-toggle { display: none !important; }
+
+  .bottom-nav { display: flex; }
+
+  .app-main {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: var(--bottom-nav-height);
+  }
+}

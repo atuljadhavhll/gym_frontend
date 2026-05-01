@@ -1,0 +1,38 @@
+<!-- <div class="app-shell" [class.is-minimized]="sidebarCollapsed">
+  <app-sidebar-component (onToggle)="handleSidebarToggle($event)"></app-sidebar-component>
+
+  <main class="main-content">
+    <header class="top-bar">
+    </header>
+
+    <div class="router-space">
+      <router-outlet></router-outlet>
+       
+    </div>
+  </main>
+</div> -->
+
+<!-- header --><header class="app-header" style="background-color: blue;">
+ 
+  <h1 class="app-title">Apex Admin</h1>
+</header>
+
+<div class="app-layout" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <!-- Sidebar (desktop only) -->
+  <app-sidebar-component
+    *ngIf="isDesktop"
+    (onToggle)="handleSidebarToggle($event)"
+    [collapsed]="isSidebarCollapsed">
+  </app-sidebar-component>
+
+  <!-- Main content -->
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Bottom nav (mobile/tablet only) -->
+  <app-mobile-bottom-nav
+    *ngIf="!isDesktop"
+    (navigate)="onBottomNavNavigate($event)">
+  </app-mobile-bottom-nav>
+</div>

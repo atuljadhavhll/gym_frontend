@@ -10,6 +10,9 @@ import { LoginComponent } from './login-component/login-component';
 import { OauthSuccessComponent } from './oauth-success-component/oauth-success-component';
 import { SidebarComponent } from './sidebar-component/sidebar-component';
 import { MemberComponent } from './member-component/member-component';
+import { SettingComponent } from './setting-component/setting-component';
+import { MobileBottomNav } from './mobile-bottom-nav/mobile-bottom-nav';
+import { MainDashboardComponent } from './main-dashboard-component/main-dashboard-component';
 
 @NgModule({
   declarations: [
@@ -17,7 +20,9 @@ import { MemberComponent } from './member-component/member-component';
     DashboardComponent,
     OauthSuccessComponent,
     SidebarComponent,
-    MemberComponent
+    MemberComponent,
+    MobileBottomNav,
+    MainDashboardComponent
   ],
   imports: [
     BrowserModule,

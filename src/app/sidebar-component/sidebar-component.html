@@ -1,0 +1,52 @@
+<!-- Client-only hamburger (mobile / tablet) -->
+<button *ngIf="isBrowser" class="hamburger-toggle" (click)="toggleSidebarClientAware()" aria-label="Open menu" [attr.aria-expanded]="isMobileOpen">
+  <span class="bar" [class.open]="isMobileOpen"></span>
+  <span class="bar" [class.open]="isMobileOpen"></span>
+  <span class="bar" [class.open]="isMobileOpen"></span>
+</button>
+
+<!-- mobile overlay backdrop -->
+<div *ngIf="isBrowser && isMobileOpen" class="sidebar-overlay" (click)="closeMobile()" role="button" aria-label="Close sidebar"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar-container" [class.collapsed]="isCollapsed" [class.mobile-active]="isMobileOpen" role="navigation" aria-label="Main navigation">
+  <div class="sidebar-header">
+    <div class="user-profile">
+      <img src="assets/profile-avatar.png" alt="Admin" class="avatar-img">
+      <div class="user-details" *ngIf="!isCollapsed || isMobileOpen">
+        <span class="name">Apex Admin</span>
+        <span class="status">Online</span>
+      </div>
+    </div>
+
+    <!-- Desktop collapse toggle -->
+    <button class="collapse-btn" (click)="toggleSidebarClientAware()" aria-label="Collapse sidebar" title="Collapse/Expand" *ngIf="isBrowser && isDesktop">
+      <span [class.rotated]="isCollapsed">❯</span>
+    </button>
+  </div>
+
+  <nav class="nav-links" aria-label="Primary">
+    <a routerLink="/dashboard/main-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" class="nav-item">
+      <span class="icon">📊</span>
+      <span class="label" *ngIf="!isCollapsed || isMobileOpen">Dashboard</span>
+    </a>
+
+    <!-- child routes under /dashboard -->
+    <a routerLink="/dashboard/members" routerLinkActive="active" class="nav-item" (click)="closeMobile()">
+      <span class="icon">🏋️</span>
+      <span class="label" *ngIf="!isCollapsed || isMobileOpen">Members</span>
+    </a>
+
+    <a routerLink="/dashboard/settings" routerLinkActive="active" class="nav-item" (click)="closeMobile()">
+      <span class="icon">📜</span>
+      <span class="label" *ngIf="!isCollapsed || isMobileOpen">Setting</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="nav-item logout-btn" role="button" tabindex="0" (click)="logout()">
+      <span class="icon">🚪</span>
+      <span class="label" *ngIf="!isCollapsed || isMobileOpen">Logout</span>
+    </div>
+  </div>
+</aside>

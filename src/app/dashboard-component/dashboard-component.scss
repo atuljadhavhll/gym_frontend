@@ -1,0 +1,31 @@
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: white;
+  background-color: blue;
+  z-index: 1200;
+}
+
+/* Desktop/laptop: header should leave space for sidebar */
+@media (min-width: 1025px) {
+  .app-header {
+    left: var(--sidebar-width); /* match sidebar width */
+  }
+  .sidebar-collapsed .app-header {
+    left: var(--sidebar-collapsed-width);
+  }
+}
+
+/* Mobile/tablet: header spans full width, sidebar hidden */
+@media (max-width: 1024px) {
+  .app-header {
+    left: 0;
+    right: 0;
+  }
+}
